@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Radley:ital@0;1&display=swap');
+
+:root {
+    --colorPrimary: rgba(0, 0, 0, 0.896);
+    --colorSecondary: white;
+    --colorAccent: rgb(255, 166, 166);
+    --colorSectionBg: rgb(255, 131, 131);
+    --colorButton: rgb(78, 8, 8);
+    --colorBorder: rgb(141, 141, 141);
+
+    --colorTextOne: black;
+    --colorTextTwo: white;
+
+    --fontMain: 'Montserrat', Arial, Helvetica, sans-serif;
+    --fontTitle: 'Radley', Arial, Helvetica, sans-serif;
+}

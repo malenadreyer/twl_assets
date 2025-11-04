@@ -1,0 +1,1077 @@
+@import 'variables.css';
+@import 'home.css';
+@import 'ontour.css';
+@import 'books.css';
+@import 'contact.css';
+
+/*---------- Generel styling ----------*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    font-family: var(--fontMain);
+}
+
+.wrapper {
+    max-width: 90%;
+    margin: 0 auto;
+}
+
+/*---------- Header ----------*/
+header {
+    background-color: var(--colorPrimary);
+    color: var(--colorTextTwo);
+    line-height: 5rem;
+    padding: 1rem 1rem;
+
+    .header_container {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        img {
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .header_text {
+            text-align: center;
+    
+            h1 {
+                font-size: 3rem;
+            }
+    
+            p {
+                font-size: 2rem;
+                margin-top: -1rem;
+            }
+        }
+
+        #language_selector {
+            border-radius: 1rem;
+            border: none;
+            padding: 0.3rem 0.5rem;
+            margin: 1rem 1rem;
+        }
+    }
+}
+
+/*---------- Nav ----------*/
+
+nav {
+    display: flex;
+    background-color: var(--colorAccent);
+    justify-content: space-evenly;
+    padding: 0.5rem 0;
+    gap: 2rem;
+
+    li {
+        color: var(--colorTextTwo);
+        list-style-type: none;
+    }
+
+    button {
+        background-color: transparent;
+        color: var(--colorTextOne);
+        border: none;
+        font-size: 1rem;
+        font-weight: bolder;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+    }
+}
+
+/*- ########## Section: New Release ############--*/
+
+.new_release {
+    display: flex;
+    flex-direction: row;
+    background-color: var(--colorSectionBg);
+    padding: 2rem;
+}
+
+.release_text {
+    flex-grow: 1;
+    display: block;
+    text-align: center;
+    margin: 1rem;
+
+    button {
+        background-color: var(--colorButton);
+        color: var(--colorTextTwo);
+        border: none;
+        border-radius: 0.5rem;
+        font-size: 1rem;
+        letter-spacing: 0.2rem;
+        padding: 1rem 8rem;
+        margin-bottom: 2rem;
+    }
+
+    h2 {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/*---------- Footer ----------*/
+
+footer {
+    display: flex;
+    background-color: var(--colorAccent);
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 3rem;
+
+    .footer_container {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        grid-template-rows: auto;
+        align-items: start;
+        width: 100%;
+
+        .logo {
+            grid-column: 1/3;
+            grid-row: 1/1;
+            flex-direction: column;
+            align-items: self-start;
+            padding: 1rem;
+    
+            img {
+                margin-bottom: 0.5rem;
+            }
+    
+            p {
+                font-weight: bolder;
+            }
+        }
+    
+        .some {
+            grid-column: 1/1;
+            flex-direction: row;
+            justify-content: start;
+            padding: 1rem;
+    
+            img {
+                border-radius: 2rem;
+            }
+        }
+    
+        .text {
+            grid-column: 3/5;
+            grid-row: 1/3;
+            text-align: center;
+            font-weight: bolder;
+            padding: 1rem;
+        }
+    
+        .credits {
+            grid-column: 5/7;
+            grid-row: 1/3;
+            text-align: right;
+            padding: 1rem;
+    
+            a {
+                color: var(--colorTextOne);
+                text-decoration: none;
+                font-weight: bolder;
+            }
+        }
+    
+        .copy {
+            grid-column: 1/7;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+    }
+}
+
+/*-##########Back to top knap #########---*/
+section {
+    position: relative;
+
+    .back-to-top {
+        position: absolute;
+        right: 1rem;
+
+        img {
+            width: 2rem;
+            opacity: 0.7;
+        }
+
+        img:hover {
+            opacity: 1;
+            cursor: pointer;
+        }
+    }
+}
+
+/*########### Responsitivitet#########--*/
+
+/* Mobil */
+@media (max-width: 600px) {
+    /*#######Header#########*/
+    header {
+        padding: 0.5rem;
+
+        .header_container {
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 0.5rem;
+            gap: 0.5rem;
+
+            img {
+                display: none;
+            }
+
+            .header_text {
+                h1 {
+                    font-size: 2rem;
+                }
+                
+                p {
+                    font-size: 1.4rem;
+                    margin-top: -2rem;
+                }
+            }
+
+            #language_selector {
+                margin: 0.5rem 0;
+            }
+        }
+    }
+
+    /*######## Nav #######*/
+    nav {
+        flex-direction: column;
+        padding: 0.5rem 0;
+        gap: 0.5rem;
+
+        li {
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 0.8rem;
+        }
+    }
+
+    /*#########Section: New Release ######*/
+    .new_release {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+
+        .release_text {
+            margin: 1rem 0;
+    
+            button {
+                width: 100%;
+                padding: 1rem;
+            }
+        }
+    }
+
+    /*######Footer #####*/
+    footer {
+        .footer_container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 1rem;
+            gap: 1rem;
+
+            .logo {
+                order: 1;
+                display: flex;
+                flex-direction: row;
+                align-items: center;
+                padding: 0;
+                gap: 0.5rem;
+    
+                img {
+                    width: 3rem;
+                    margin: 0;
+                }
+    
+                p {
+                    font-weight: normal;
+                }
+            }
+
+            .some {
+                order: 2;
+                display: flex;
+                justify-content: center;
+                padding: 0;
+                gap: 1rem;
+    
+                img {
+                    width: 2rem;
+                    border-radius: 50%;
+                }
+            }
+
+            .text {
+                order: 3;
+                text-align: center;
+                font-weight: normal;
+                padding: 0;
+            }
+
+            .credits {
+                order: 4;
+                text-align: center;
+                font-size: 0.9rem;
+                line-height: 1.5;
+                padding: 0 1rem;
+    
+                a {
+                    color: var(--colorTextOne);
+                    text-decoration: none;
+                }
+            }
+
+            .copy {
+                order: 5;
+                text-align: center;
+                margin-bottom: 0.5rem;
+            }
+        }
+    }
+}
+
+/* Lille tablet */
+@media (min-width: 601px) and (max-width: 767px) {
+    /*####### Header #######-*/
+    header {
+        .header_container {
+            img {
+                width: 5rem;
+            }
+
+            .header_text {
+                text-align: center;
+        
+                h1 {
+                    font-size: 2rem;
+                }
+        
+                p {
+                    font-size: 1.2rem;
+                    margin-top: -2rem;
+                }
+        }
+        }
+    }
+
+    /*#########Section: New Release ###########*/
+    .release_text {
+        h2 {
+            font-size: 1.2rem;
+        }
+
+        button {
+            width: 60%;
+            padding: 1rem;
+        }
+    }
+
+    /*#######Footer########-*/
+    footer {
+        .some {
+            display: flex;
+            gap: 0.5rem;
+
+            img {
+                width: 2rem;
+                border-radius: 50%;
+            }
+        }
+    }
+}
+
+/* Stor tablet */
+@media (min-width: 768px) and (max-width: 1200px) {
+    /*######## Header ########*/
+    header {
+        .header_container {
+            img {
+                width: 7rem;
+            }
+
+            .header_text {
+                text-align: center;
+        
+                h1 {
+                    font-size: 2rem;
+                }
+        
+                p {
+                    font-size: 1.2rem;
+                    margin-top: -2rem;
+                }
+            }
+        }
+    }
+
+    /*#######Footer #######*/
+    footer {
+        .some {
+            display: flex;
+            gap: 0.5rem;
+
+            img {
+                width: 2rem;
+                border-radius: 50%;
+            }
+        }
+    }
+}
+
+/*####### Section: On tour ########*/
+
+#OnTour {
+    h2 {
+        background-color: var(--colorAccent);
+        padding: 0.5rem 1rem;
+        margin-bottom: 1rem; 
+    }
+    
+    img {
+        width: 100%;
+        max-height: 50vh;
+        object-fit: cover;
+    }
+}
+
+/*######## Layout ########*/
+#OnTour .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 1rem;
+    gap: 1rem;
+
+    div {
+        background-color: var(--colorSectionBg);
+        border: thin solid var(--colorBorder);
+        border-radius: 1rem;
+        padding: 1rem;
+
+        .mic {
+            width: 3%;
+            height: auto;
+            display: inline;
+            margin-right: 0.2rem;
+        }
+
+        .date {
+            font-size: 0.9rem;
+        }
+
+        .event {
+            margin: 0.5rem 0;
+        }
+
+        .role {
+            font-weight: bolder;
+            margin-bottom: 0.5rem;
+        }
+
+        .location {
+            font-size: 0.9rem;
+        }
+    }
+}
+
+/*######### Responsitivitet #########*/
+
+/* Mobil */
+@media (max-width: 600px) {
+    #OnTour img {
+        margin-bottom: 0.5rem;
+    }
+    
+    #OnTour .grid {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 1rem;
+        padding: 0;
+        gap: 1rem;
+
+        div {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+
+            .mic {
+                width: 1rem;
+                height: auto;
+                display: inline;
+                margin-right: 0.2rem;
+            }
+        }
+    }
+}
+
+/* Lille tablet */
+@media (min-width: 601px) and (max-width: 767px) {
+    #OnTour img {
+        margin-bottom: 0.5rem;
+    }
+
+    #OnTour .grid {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 1rem;
+        padding: 0;
+        gap: 1rem;
+
+        div {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+
+            .mic {
+                width: 1rem;
+                height: auto;
+                display: inline;
+                margin-right: 0.2rem;
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+
+/* Stor tablet */
+@media (min-width: 768px) and (max-width: 1200px) {
+    #OnTour img {
+        margin-bottom: 0.5rem;
+    }
+
+    #OnTour .grid {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 1rem;
+        padding: 0;
+        gap: 1rem;
+
+        div {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+
+            .mic {
+                width: 1rem;
+                height: auto;
+                display: inline;
+                margin-right: 0.2rem;
+                margin-bottom: 0;
+            }
+        }
+    }
+}
+
+#Home {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 2rem;
+    gap: 2rem;
+
+    /*######Tekst #######*/
+    article {
+        flex: 2;
+        min-width: 70%;
+    }
+
+    p {
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    blockquote {
+        background-color:var(--colorAccent);
+        border-radius: 0.5rem;
+        text-align: center;
+        font-style: italic;
+        margin: 1.5rem 0;
+        padding: 1rem;
+
+        cite {
+            display: block;
+            text-align: right;
+            margin-top: 1rem;
+        }
+    }
+
+    /*#########Billeder #######*/
+    div {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    figure {
+        text-align: center;
+
+        img {
+            width: 100%;
+        }
+
+        figcaption {
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+    }
+}
+
+/*######## Responsitivitet ########*/
+
+/* Mobil */
+@media (max-width: 600px) {
+    #Home {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1rem;
+
+        article {
+            min-width: 100%;
+        }
+
+        div {
+            display: none;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        blockquote {
+            font-size: 0.9rem;
+            padding: 0.8rem;
+            margin: 1rem 0;
+        }
+    }
+}
+
+/* Lille tablet */
+@media (min-width: 601px) and (max-width: 767px) {
+    #Home {
+        padding: 0.5rem;
+        
+        div {
+            display: none;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+    }
+}
+
+/* Stor tablet */
+@media (min-width: 768px) and (max-width: 1200px) {
+    #Home {
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        padding: 1rem;
+
+        div {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        figure {
+            text-align: center;
+
+            img {
+                width: 100%;
+                height: auto;
+            }
+
+            figcaption {
+                margin-top: 0.5rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        .section1, .section2 {
+            display: none;
+        }
+    }
+}
+
+#Contact {
+    h2 {
+        background-color: var(--colorAccent);
+        padding: 0.5rem 1rem;
+        margin-top: 3rem;
+        margin-bottom: 1rem; 
+    }
+}
+
+#Contact .contact_outer_container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 1rem;
+    gap: 2rem;
+
+    .contact_inner_container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    /*######### Victoria card ########-*/
+    .victoria {
+        display: flex;
+        background-color: var(--colorSectionBg);
+        border: thin solid var(--colorBorder);
+        border-radius: 1rem;
+        align-items: center;
+        padding: 1rem;
+        gap: 1rem;
+
+        img {
+            width: 8rem;
+            border-radius: 5rem;
+            object-fit: cover;
+        }
+
+        h3 {
+            margin-bottom: 0.5rem;
+        }
+    }
+
+    /*###### Elly card #######*/
+    .elly_outer_container {
+        background-color: var(--colorSectionBg);
+        border: thin solid var(--colorBorder);
+        border-radius: 1rem;
+        margin-bottom: 1rem;
+        padding: 1rem;
+
+        .elly_inner_container {
+            display: flex;
+            background-color: var(--colorSectionBg);
+            border-radius: 1rem;
+            align-items: center;
+            padding: 1rem;
+            gap: 1rem;
+    
+            img {
+                width: 8rem;
+                border-radius: 5rem;
+                object-fit: cover;
+            }
+
+            h3 {
+                margin-bottom: 0.5rem;
+            }
+        }
+
+        /*#######Formular#######*/
+        form {
+
+            fieldset {
+                border-radius: 1rem;
+                border: thin solid;
+                padding: 1rem;
+            }
+
+            legend {
+                margin-bottom: 0.5rem;
+            }
+        
+            label {
+                width: 100%;
+            }
+        
+            input {
+                border: thin solid var(--colorBorder);
+                border-radius: 0.3rem;
+                margin-top: 0.5rem;
+                margin-bottom: 1rem;
+                padding: 0.5rem;
+                width: 100%;
+            }
+        
+            textarea {
+                border: thin solid var(--colorBorder);
+                border-radius: 0.3rem;
+                margin-top: 0.5rem;
+                margin-bottom: 1rem;
+                padding: 0.5rem;
+                width: 100%;
+            }
+
+            button {
+                background-color: var(--colorSecondary);
+                border: thin solid var(--colorBorder);
+                border-radius: 0.5rem;
+                padding: 0.5rem 1rem;
+                cursor: pointer;
+            }
+        }
+    }
+
+    /*########Billede #######*/
+    .contact_img {
+        flex: 1;
+
+        img {
+            max-height: 85vh;
+            height: auto;
+            width: 100%;
+            object-fit: cover;
+        }
+    }
+
+}
+
+/*####### Responsitivitet ######*/
+
+/* Mobil */
+@media (max-width: 600px) {
+    #Contact {
+        h2 {
+            margin-bottom: 0;
+        }
+
+        .contact_outer_container {
+            flex-direction: column;
+            gap: 1rem;
+    
+            .contact_inner_container {
+                flex: 1;
+            }
+
+            /*---------- Victoria card ----------*/
+            .victoria {
+                flex-direction: column;
+        
+                img {
+                    width: 6rem;
+                    border-radius: 50%;
+                }
+        
+                .vic_text {
+                    margin-left: 1rem;
+                }
+            }
+        
+            /*---------- Elly card ----------*/
+            .elly_outer_container {
+                padding: 0.5rem;
+                margin-bottom: 0;
+        
+                .elly_inner_container {
+                    flex-direction: column;
+        
+                    img {
+                        width: 6rem;
+                        border-radius: 50%;
+                    }
+        
+                    .elly_text {
+                        margin-right: 4rem;
+                    }
+                }
+            }
+        
+            /*---------- Formular ----------*/
+            form fieldset {
+                padding: 0.5rem;
+            }
+        
+            /*---------- Billede ----------*/
+            .contact_img {
+                display: none;
+            }
+        }
+    }
+}
+
+/* Lille tablet */
+@media (min-width: 601px) and (max-width: 767px) {
+    #Contact {
+        h2 {
+            margin-top: 3.5rem;
+        }
+
+        .contact_outer_container {
+            flex-direction: column;
+            padding: 0;
+            gap: 1rem;
+    
+            .contact_inner_container {
+                flex: 1;
+            }
+        }
+
+        .contact_img {
+            display: none;
+        }
+    }
+}
+
+/* Stor tablet */
+@media (min-width: 768px) and (max-width: 1200px) {
+    #Contact {
+        .contact_outer_container {
+            padding: 0;
+        }
+
+        h2 {
+            margin-top: 3.5rem;
+        }
+    }
+}
+
+#Books {
+    h2 {
+        background-color: var(--colorAccent);
+        padding: 0.5rem 1rem;
+        margin-top: 3rem;
+        margin-bottom: 1rem; 
+    }
+}
+
+/*######Layout ######*/
+#Books .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    padding: 1rem;
+    gap: 1rem;
+
+    article {
+        background-color: var(--colorSectionBg);
+        border: thin solid var(--colorBorder);
+        border-radius: 1rem;
+        padding: 1rem;
+
+        display: flex;
+        flex-direction: row-reverse;
+        align-items: flex-start;
+        gap: 1rem;
+
+        h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+    }
+}
+
+/*####### Responsitivitet #######*/
+
+/* Mobil */
+@media (max-width: 600px) {
+    #Books {
+        h2 {
+            margin-top: 3.5rem;
+            margin-bottom: 0;
+        }
+
+        .grid {
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+            gap: 1rem;
+
+            article {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+
+                img {
+                    width: 100%;
+                    height: auto;
+                }
+
+                h3, p {
+                    text-align: left;
+                }
+            }
+        }
+    }
+}
+
+/* Lille tablet */
+@media (min-width: 601px) and (max-width: 767px) {
+    #Books {
+        h2 {
+            margin-top: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .grid {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+            padding: 0;
+            gap: 1rem;
+
+            article {
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: flex-start;
+                gap: 1rem;
+        
+                h3 {
+                    margin-bottom: 0.5rem;
+                }
+        
+                p {
+                    margin-bottom: 1rem;
+                }
+            }
+        }
+    }
+}
+
+/* Stor tablet */
+@media (min-width: 767px) and (max-width: 1200px) {
+    #Books {
+        h2 {
+            margin-top: 3.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .grid {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 1rem;
+            padding: 0;
+            gap: 1rem;
+
+            article {
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: flex-start;
+                gap: 1rem;
+        
+                h3 {
+                    margin-bottom: 0.5rem;
+                }
+        
+                p {
+                    margin-bottom: 1rem;
+                }
+            }
+        }
+    }
+}
